@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React, { useState } from "react";
+import CounterCard from "./CounterCard";
 
-function App() {
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  const handleIncrease = () => setCount(prev => prev + 1);
+  const handleDecrease = () => setCount(prev => prev - 1);
+
+  const buttonGroup = (
+    <>
+      <button onClick={handleIncrease} style={{ padding: "6px 10px" }}>+</button>
+      <button onClick={handleDecrease} style={{ padding: "6px 10px" }}>-</button>
+    </>
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ fontFamily: "Arial, sans-serif", padding: "24px" }}>
+      <h1>Counter App</h1>
+
+      <CounterCard
+        title="My Counter"
+        count={count}
+        buttons={buttonGroup}
+      />
     </div>
   );
 }
-
-export default App;
